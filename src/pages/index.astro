@@ -1,0 +1,127 @@
+---
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import "../styles/site.css";
+import objs from "../objects.json";
+const B = import.meta.env.BASE_URL.replace(/\/?$/, "/"); const b = `${B}img/`;
+const TEL = { href: "tel:+380322267770", t: "+38 (032) 226-77-70" };
+const NAV = [["#hero", "Об’єкти"], ["#scope", "Роботи"], ["#concrete", "Бетон"], ["#fleet", "Техніка"], ["#trust", "Документи"], ["#contacts", "Контакти"]];
+const cnt = (t: string) => objs.filter((o) => o.t === t).length;
+const TYPES = [["", `Усі об’єкти, ${objs.length}`], ["h", `Житло, ${cnt("h")}`], ["o", `ТРЦ, офіси, школи, ${cnt("o")}`], ["i", `Промислові, ${cnt("i")}`], ["p", `Приватні, ${cnt("p")}`]];
+const FLOORS = [["Оздоблення", "Штукатурка, стяжка, гіпсокартон, малярні роботи, плитка й камінь, підлоги, дизайн інтер’єру"], ["Інженерні мережі", "Водопровід, каналізація, опалення, вентиляція, кондиціонування, електрика, охоронні системи"], ["Покрівля та фасад", "Покрівельні й фасадні роботи"], ["Металоконструкції", "Проєктуємо, виготовляємо у власному цеху й монтуємо, захищаємо від корозії"], ["Монолітний каркас", "Фундаменти, колони, перекриття, а також стіни й перегородки з цегли та блоків"], ["Земля й нульовий цикл", "Геодезія, інженерне проєктування, котлован, основа, гідроізоляція фундаментів"]];
+const f = objs[0], sz = "(max-width: 820px) 100vw, 46vw", soon = "Розділ у розробці";
+const ld = { "@context": "https://schema.org", "@type": "GeneralContractor", name: "Вір-Західбуд", foundingDate: "2006", telephone: "+380322267770", email: "info@virzb.com", address: { "@type": "PostalAddress", streetAddress: "вул. А. Рудакі, 21А, прим. 46", addressLocality: "Львів", postalCode: "79032", addressCountry: "UA" }, sameAs: ["https://www.facebook.com/virzahidbud", "https://www.youtube.com/channel/UCY7CT0AIb2MWDOV0ESYdYTg"] };
+---
+<Base lang="uk" title="Генпідрядник у Львові: моноліт, склади, ТРЦ | Вір-Західбуд" description="Вір-Західбуд з 2006 року будує житлові будинки, торгові центри, склади й громадські об’єкти. Власні крани, цех металоконструкцій, ліцензія СС2 і СС3.">
+  <Fragment slot="head">
+    <link rel="icon" href={`${B}favicon.svg`} type="image/svg+xml" />
+    <style is:inline set:html={["unbounded|Unbounded|200 900", "commissioner|Commissioner|100 900"].flatMap((x) => { const [k, name, w] = x.split("|"); return [["cyrillic", "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116"], ["latin", "U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212"]].map(([s, u]) => `@font-face{font-family:"${name}";src:url(${B}fonts/${k}-${s}-wght-normal.woff2) format("woff2");font-weight:${w};font-display:swap;unicode-range:${u}}`); }).join("") + `.win{background-image:url(${b}facade.webp)!important}`}></style>
+    <link rel="preload" as="font" type="font/woff2" href={`${B}fonts/unbounded-cyrillic-wght-normal.woff2`} crossorigin />
+    <link rel="preload" as="image" href={`${b}o0-1040.webp`} imagesrcset={`${b}o0-620.webp 620w, ${b}o0-760.webp 760w, ${b}o0-1040.webp 1040w`} imagesizes={sz} fetchpriority="high" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(ld)} />
+  </Fragment>
+
+  <header class="head" slot="header"><div class="wrap head__in">
+    <a class="head__logo" href="#top" aria-label="Вір-Західбуд, на початок сторінки"><img src={`${b}logo.svg`} width="106" height="50" alt="Вір-Західбуд" /></a>
+    <nav aria-label="Головне меню">{NAV.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+    <a class="head__tel" href={TEL.href}>{TEL.t}</a>
+    <details class="menu"><summary>Меню</summary><div class="menu__panel">{NAV.map(([h, t]) => <a href={h}>{t}</a>)}<a href={TEL.href}>{TEL.t}</a></div></details>
+  </div></header>
+
+  <Section id="hero" rec="R-001,R-002,R-007,R-008,R-009,R-010" class="hero"><div class="wrap"><div class="frame">
+    <div class="bays">
+      <div class="bay bay--text">
+        <div><h1>Генпідряд і монолітне будівництво у Львові</h1><p class="lead">З 2006 року зводимо житлові будинки, торгові центри, склади та школи. Кожне вікно цього фасаду відкриває об’єкт, на якому ми працювали.</p></div>
+        <div class="acts"><a class="btn" href={TEL.href}>Обговорити об’єкт</a><p class="muted">Розкажіть, що плануєте будувати, де та на якому ви етапі</p></div>
+      </div>
+      <div class="bay bay--pic">
+        <div class="view" id="view"><img id="pic" src={`${b}o0-1040.webp`} srcset={`${b}o0-620.webp 620w, ${b}o0-760.webp 760w, ${b}o0-1040.webp 1040w`} sizes={sz} width="1040" height="650" alt={`${f.n}, ${f.p}`} fetchpriority="high" /><span class="view__tag" id="tag" hidden>Візуалізація</span></div>
+        <div class="cap" id="cap" aria-live="polite" aria-atomic="true"><p class="cap__n" id="cn">{f.n}</p><p class="cap__p" id="cp">{f.p}</p><p id="cw">{f.w}</p></div>
+      </div>
+    </div>
+    <div class="types" id="types" role="group" aria-label="Тип об’єкта">{TYPES.map(([k, t]) => <button type="button" data-t={k} aria-pressed={k === "" ? "true" : "false"}>{t}</button>)}</div>
+    <div class="facade" id="facade" role="group" aria-label="Об’єкти компанії, рух стрілками">
+      {objs.map((o, i) => <button type="button" class="win" data-i={i} data-t={o.t} tabindex={i ? -1 : 0} aria-pressed={i ? "false" : "true"} aria-label={`${o.n}, ${o.p}`} style={`background-position:${((i % 13) / 12 * 100).toFixed(3)}% ${Math.floor(i / 13) * 25}%;animation-delay:${(4 - Math.floor(i / 13)) * 90}ms`}></button>)}
+    </div>
+  </div></div></Section>
+
+  <Section id="scope" rec="R-004" class="scope"><div class="wrap scope__grid">
+    <div class="scope__side">
+      <h2>Будівля росте знизу вгору. Ми ведемо всі поверхи робіт</h2>
+      <p class="lead muted">Можна замовити генпідряд на весь об’єкт або окремий етап, наприклад монолітний каркас.</p>
+      <figure><img src={`${b}metal-800.webp`} srcset={`${b}metal-480.webp 480w, ${b}metal-800.webp 800w`} sizes="(max-width: 820px) 92vw, 34vw" width="800" height="1000" loading="lazy" alt="Металоконструкції на будівельному майданчику" /></figure>
+    </div>
+    <ol class="floors" reversed>{FLOORS.map(([t, d], i) => <li class:list={[{ under: i === 5 }]}><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div></Section>
+
+  <Section id="concrete" rec="R-003" class="concrete"><div class="wrap">
+    <h2>Стільки залізобетону в трьох наших об’єктах</h2>
+    <p class="lead muted">Куби намальовано в одному масштабі: якби весь бетон об’єкта стояв одним блоком.</p>
+    <div class="cubes">
+      <div class="cube cube--a" data-reveal><p class="num">26 700 м³</p><small>ребро куба близько 30 м<span class="cube__m">ТРЦ Spartak, Львів, 2017–2019</span></small></div>
+      <div class="cube cube--b" data-reveal><p class="num">18 650 м³</p><small>близько 27 м<span class="cube__m">Washington City, Львів</span></small></div>
+      <div class="cube cube--c" data-reveal><p class="num">10 000 м³</p><small>близько 22 м<span class="cube__m">Оптіма Плаза, Львів</span></small></div>
+    </div>
+    <div class="cubes__t">
+      <div><h3>ТРЦ Spartak</h3><p>Львів, вул. Інструментальна, 49. Монолітний каркас, 2017–2019</p></div>
+      <div><h3>Washington City</h3><p>Львів, вул. Дж. Вашингтона, 1. Каркас будівель на <span class="nb">9–16</span> поверхів</p></div>
+      <div><h3>Оптіма Плаза</h3><p>Львів, вул. Наукова, 7Б. Роботи йшли цілодобово. Будівля перемогла в European Property Awards</p></div>
+    </div>
+  </div></Section>
+
+  <Section id="fleet" rec="R-005" class="fleet"><div class="fleet__grid">
+    <div class="fleet__pic"><img src={`${b}crane-1200.webp`} srcset={`${b}crane-640.webp 640w, ${b}crane-1200.webp 1200w`} sizes="(max-width: 820px) 100vw, 38vw" width="1200" height="900" loading="lazy" alt="Кран компанії на будівництві" /></div>
+    <div class="fleet__body">
+      <h2>Свої крани. Працюють у нас і здаються в оренду</h2>
+      <p class="lead">Скажіть вагу, висоту й адресу, і ми підберемо машину.</p>
+      <table class="cranes"><thead><tr><th scope="col">Автокран</th><th scope="col">Вантажопідйомність</th><th scope="col">Стріла з гуськом</th></tr></thead><tbody>
+        <tr><th scope="row">GROVE GMK 5100</th><td class="num" data-l="вантажопідйомність">100 <small>т</small></td><td class="num" data-l="стріла з гуськом">66 <small>м</small></td></tr>
+        <tr><th scope="row">PALFINGER SANY SPC400, дві машини</th><td class="num" data-l="вантажопідйомність">40 <small>т</small></td><td class="num" data-l="стріла з гуськом">49,5 <small>м</small></td></tr>
+        <tr><th scope="row">GROVE GMK 2035</th><td class="num" data-l="вантажопідйомність">35 <small>т</small></td><td class="num" data-l="стріла з гуськом">37,5 <small>м</small></td></tr>
+      </tbody></table>
+      <p class="fleet__more muted">Також маємо маніпулятор MAN, три екскаватори-навантажувачі JCB і тягач MAN із причепом.</p>
+      <a class="btn" href={TEL.href}>Дізнатися про кран</a>
+    </div>
+  </div></Section>
+
+  <Section id="trust" rec="R-006" class="trust"><div class="wrap">
+    <h2>Документи, які запитає ваш юрист</h2>
+    <div class="docs">
+      <div><p class="num">СС2, СС3</p><h3>Ліцензія на складні об’єкти</h3><p>Дозволяє будувати об’єкти із середніми та значними наслідками: багатоповерхівки, торгові центри, школи. Наказ Держархбудінспекції № 16-Л від 27 березня 2019 року.</p></div>
+      <div><p class="num">ISO 9001</p><h3>Сертифікат якості до 22 січня 2028 року</h3><p>Стандарт ISO 9001:2015. Охоплює генпідряд, будівництво під ключ, реконструкцію та металоконструкції.</p></div>
+      <div><h3>Після робіт ви отримуєте</h3><ul><li>Кошторисно-технічну документацію</li><li>Сертифікати якості матеріалів</li><li>Гарантійний лист на виконані роботи</li></ul></div>
+    </div>
+  </div></Section>
+
+  <Section id="contacts" rec="R-008" class="contacts"><div class="wrap contacts__main">
+    <div><h2>Розкажіть про свій об’єкт</h2><a class="bigtel" href={TEL.href}>{TEL.t}</a></div>
+    <dl>
+      <div><dt>Пошта для проєктів і кошторисів</dt><dd><a class="link" href="mailto:info@virzb.com">info@virzb.com</a></dd></div>
+      <div><dt>Офіс</dt><dd>79032, Львів, вул. А. Рудакі, 21А, прим. 46</dd></div>
+    </dl>
+  </div></Section>
+
+  <footer class="contacts" slot="footer"><div class="wrap foot">
+    <img src={`${b}logo-w.svg`} width="106" height="50" alt="" loading="lazy" />
+    <p>Вір-Західбуд, генпідрядник у Львові з 2006 року</p>
+    <ul><li><a href="https://www.facebook.com/virzahidbud" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/channel/UCY7CT0AIb2MWDOV0ESYdYTg" rel="noopener">YouTube</a></li><li><FutureLink note={soon}>Каталог техніки</FutureLink></li><li><FutureLink note={soon}>Послуги</FutureLink></li><li><FutureLink note={soon}>English</FutureLink></li></ul>
+  </div></footer>
+  <a class="callbar" slot="footer" href={TEL.href}>Обговорити об’єкт</a>
+
+  <script is:inline define:vars={{ objs, b, sz }}>
+    const $ = (i) => document.getElementById(i), view = $("view"), wins = [...document.querySelectorAll(".win")], still = matchMedia("(prefers-reduced-motion: reduce)");
+    let cur = 0, pic = $("pic"), type = "";
+    const go = (i, focus) => {
+      const o = objs[i]; wins[cur].setAttribute("aria-pressed", "false"); wins[cur].tabIndex = -1; const same = i === cur; cur = i; wins[i].setAttribute("aria-pressed", "true"); wins[i].tabIndex = 0; if (focus) wins[i].focus({ preventScroll: true }); if (same) return;
+      $("cn").textContent = o.n; $("cp").textContent = o.p + (o.y ? ", " + o.y : ""); $("cw").textContent = o.w;
+      const im = new Image(1040, 650); im.sizes = sz; im.srcset = `${b}o${i}-620.webp 620w, ${b}o${i}-1040.webp 1040w`; im.src = `${b}o${i}-1040.webp`; im.alt = `${o.n}, ${o.p}`;
+      im.decode().catch(() => {}).then(() => { if (cur !== i) return; $("tag").hidden = !o.r; if (!still.matches) im.className = "in"; view.insertBefore(im, $("tag")); const old = pic; pic = im; setTimeout(() => old.remove(), 450); });
+    };
+    const shown = () => wins.filter((w) => !type || w.dataset.t === type).map((w) => +w.dataset.i);
+    $("facade").addEventListener("click", (e) => { const w = e.target.closest(".win"); if (!w) return; go(+w.dataset.i); if (innerWidth < 821) view.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" }); });
+    $("facade").addEventListener("keydown", (e) => { const s = shown(), k = Math.max(0, s.indexOf(cur)), cols = innerWidth < 821 ? 5 : 13; const m = { ArrowRight: k + 1, ArrowLeft: k - 1, ArrowDown: type ? k + 1 : k + cols, ArrowUp: type ? k - 1 : k - cols, Home: 0, End: s.length - 1 }[e.key]; if (m === undefined) return; e.preventDefault(); if (s[m] !== undefined) go(s[m], true); });
+    $("types").addEventListener("click", (e) => { const t = e.target.closest("button"); if (!t) return; type = t.dataset.t; $("types").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === t))); wins.forEach((w) => { const off = !!type && w.dataset.t !== type; w.classList.toggle("off", off); }); const s = shown(); if (!s.includes(cur)) go(s[0]); });
+    const menu = document.querySelector(".menu"); menu.addEventListener("click", (e) => { if (e.target.closest("a")) menu.open = false; }); addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+  </script>
+</Base>
